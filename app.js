@@ -1,8 +1,9 @@
 const express = require('express');
-const PgStore = require('connect-pg-simple')(session);
-const bd = require('../conexao');
-
 const session = require('express-session');
+const PgStore = require('connect-pg-simple')(session);
+const bd = require('./conexao');
+
+
 require('dotenv').config();
 
 const rota_usuario = require('./routes/usuarios'); //importa a rota
