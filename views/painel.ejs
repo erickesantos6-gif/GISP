@@ -1,0 +1,230 @@
+
+<main>
+    <div class="h1painel"><b>PAINEL DE VISUALIZAÇÃO DE CONTROLE</b></div>
+    <% if (mensagem) { %>
+        <p>
+            <%= mensagem %>
+        </p>
+    <% } %>
+</main>
+<!-- Importa a biblioteca Chart.js de um CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+    h1{
+        display: flex;
+        align-items: center;
+        color: #868686;
+        justify-content: center;
+        min-width: 200px;
+        margin-bottom: 10px;
+        
+
+    }
+    .dashboard-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        padding: 20px;
+    }
+
+.dashboard-card {
+        background-color: white;
+        border: 1px solid white;
+        border-radius: 8px;
+        padding: 20px;
+        text-align: center;
+        flex: 1 1 200px;
+    }
+
+    .dashboard-card-title {
+        font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        font-size: 1.2rem;
+        font-weight: bold;
+        color: black;
+        text-shadow: none;
+    }
+    .dashboard-card-title1 {
+        font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        font-size: 1.2rem;
+        font-weight: bold;
+        color: white;
+        text-shadow: none;
+    }
+.dashboard-card-value {
+        font-size: 60px;
+        font-weight: bold;
+        color: #7a0000;
+        text-shadow: none;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .chart-card {	
+        flex: 1 1 400px;
+        height: 400px;
+        position: relative;
+        background-color: #484545;
+        border: 1px solid #484545;;
+    }
+    .chart-card canvas {
+        width: 100% !important;
+        height: 300px !important;
+    }
+/* Estilos para a tabela */
+    .tabela-container {
+        width: 100%;
+        background-color: #383535;
+        border: 1px solid #383535;
+        border-radius: 8px;
+        padding: 20px;
+        overflow-x: auto;
+        padding:25px;
+    }
+
+    .dashboard-card-value1 {
+        font-size: 3rem;
+        font-weight: bold;
+        color: #ffffff;
+        text-shadow: none;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .chart-card canvas {
+        width: 100% !important;
+        height: 300px !important;
+    }
+
+
+
+</style>
+<div class="conteudos-painel">
+<!-- Tabela de Produtos com Estoque Crítico -->
+    <div class="tabela-container">
+        <h2>
+            PRODUTOS ABAIXO DO ESTOQUE MÍNIMO
+        </h2>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 10%">ID</th>
+                    <th>Nome</th>
+                    <th>Estoque</th>
+                    <th>Estoque Mínimo</th>
+                    <th>Valor</th>
+                    <th>Imagem</th>
+                    <th>Categoria</th>
+                </tr>
+            </thead>
+<tbody>
+                <% data.produtosAbaixoMinimoList.forEach(produto => { %>
+                    <tr><td><%= produto.id_produto %></td>
+                        <td><%= produto.nome_produto %></td>
+                        <td><%= produto.estoque %></td>
+                        <td><%= produto.estoque_minimo %></td>
+                        <td>R$ <%= (parseFloat(produto.valor) || 0).toFixed(2).replace('.', ',') %></td>
+                        <td>
+                            <img src="<%= produto.imagem %>" alt="Produto"
+                                style="width: 3rem; height: 3rem; margin-right: 0.5rem; object-fit: cover;"></td>
+                        <td><%= produto.nome_categoria %></td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    </div>
+
+<div class="dashboard-grid">
+<!-- Card de Produtos Abaixo do Estoque Mínimo -->
+    <div class="dashboard-card">
+        <div class="dashboard-card-title">NÚMERO DE PRODUTOS COM ESTOQUE BAIXO</div>
+        <div class="dashboard-card-value"><%= data.produtosAbaixoMinimo %></div>
+    </div>
+<!-- Card para o Gráfico de Estoque por Produto -->
+    <div class="dashboard-card chart-card">
+        <div class="dashboard-card-title1">
+            ESTOQUE POR PRODUTO
+        </div>
+        <canvas id="produtoChart"></canvas>
+    </div>
+
+<!-- Card de Total de Produtos em Estoque -->
+    <div class="dashboard-card" style="background-color: #818181; border: 1px solid #818181; border-radius: 8px;">
+        <div class="dashboard-card-value" style="color: white; font-size: 60px;"><%= data.totalEstoque %></div>
+        <div class="dashboard-card-title" style="color: white;">Total de produtos em estoque</div>
+    </div>
+
+    <!-- Card para o Gráfico de Valor por Categoria -->
+    <div class="dashboard-card chart-card">
+        <div class="dashboard-card-title1">
+            VALOR EM ESTOQUE
+        </div>
+        <canvas id="categoriaChart"></canvas>
+    </div>
+<!-- Card de Somatório dos Preços -->
+    <div class="dashboard-card">
+        <div class="dashboard-card-title">VALOR TOTAL EM ESTOQUE</div>
+        <div class="dashboard-card-value">R$ <%= data.valorTotalEstoque %></div>
+    </div>
+
+</div>
+</div>
+    <script>    
+    // Dados do gráfico de categorias
+    const dadosCategorias = {
+        labels: <%- JSON.stringify(data.categorias.labels) %>,
+        datasets: [{
+            data: <%- JSON.stringify(data.categorias.values) %>,
+            //backgroundColor: 'rgba(255, 235, 59, 0.8)'
+ 	     backgroundColor: [
+                '#e03030',
+                '#c20000',
+                '#8b2020',
+                '#ca7d7d',
+                '#f5b5b5'
+            ]
+        }]
+    };
+    // Dados do gráfico de produtos
+    const dadosProdutos = {
+        labels: <%- JSON.stringify(data.produtos.labels) %>,
+        datasets: [{
+            data: <%- JSON.stringify(data.produtos.values) %>,
+            backgroundColor: '#cb3838'
+        }]
+    };
+// Configuração para o gráfico de categorias
+    const configCategoria = {
+        type: 'bar',
+        data: dadosCategorias,
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            }
+        }
+    };
+
+        // Configuração para o gráfico de produtos
+    const configProduto = {
+        type: 'bar',
+        data: dadosProdutos,
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            }
+        }
+    };
+// Cria e renderiza os gráficos
+    new Chart(
+        document.getElementById('categoriaChart'),
+        configCategoria
+    );
+
+    new Chart(
+        document.getElementById('produtoChart'),
+        configProduto
+    );
+</script>  

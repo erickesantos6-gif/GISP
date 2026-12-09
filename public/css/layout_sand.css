@@ -1,0 +1,105 @@
+.botao-menu{
+    display: none;
+    border: none;
+    background-color: transparent;
+    font-size: 28px;
+    cursor: pointer;
+}
+.conteudos-painel {
+    width: 100%; 
+    padding-inline: 50px; 
+    display: flex; 
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: center;
+}
+.header-content{
+    display: flex;
+    flex-wrap: wrap-reverse;
+    align-items: center;
+    min-width: 200px;
+}
+/* .header-content-cabecalho {
+    width: 100%;
+    max-width: 1000px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+} */
+
+@media (max-width: 900px) {
+    .botao-menu{
+        display: block;
+        color: white;
+    }
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        right: 0;
+        width: 60%;
+        padding: 20px;
+        flex-direction: column;
+        background-color: #e50303;
+        color: white;
+    }
+    .nav-links.aberto{
+        display: flex;
+    }
+    .nav-links a{
+        justify-content:center ;
+        font-size: 0.9rem;
+    }
+    .header-main{
+        position: relative;
+    }
+    .espaco{
+        display: none;
+    }
+    .tabela-container h2 {
+        font-size: 1rem;
+        margin-bottom: 12px; 
+        color: #ffffff;
+    }
+    .conteudos-painel {
+        width: 100%; 
+        padding-inline: 5px; 
+        display: flex; 
+        flex-direction: column; 
+        justify-content: center; 
+        align-items: center;
+    }
+    .header-content h1{
+        font-size: 1rem;
+        align-items: center;
+        display: flex;
+        justify-content: center;
+        margin: 10px 0;
+    }
+    .botao-action {
+        padding: 0.15rem 0.6rem;
+    }
+    .h1produto {
+        font-size: 1.4rem;
+    }
+    .container-cards {
+        padding: 0 10px;
+    }
+    .direita h5 {
+        font-size: 1.5rem;
+    }
+    .direita p {
+        font-size: 0.7rem;
+    }
+    .direita {
+        height: auto;
+    }
+    .container_colunas {
+        gap: 8px;
+        padding-inline: 20px;
+    }
+    .container-principal {
+        height: auto;
+    }
+}

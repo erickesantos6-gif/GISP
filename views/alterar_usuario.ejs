@@ -1,0 +1,19 @@
+<div class="main-content-formulario">
+
+    <div class="h1produto"><b>ALTERAR USUÁRIO</b></div>
+    <form action="/usuarios/alterar/<%= usuario.id_usuario %>" method="post" class="form-login">
+        <label for="nome" class="label">Nome:</label>
+        <input type="text" id="nome" name="nome" value="<%= usuario.nome %>" required class="input-form">
+
+        <label for="usuario" class="label">Usuário:</label>
+        <input type="text" id="usuario" name="usuario" value="<%= usuario.usuario %>" required class="input-form">
+
+        <label for="senha" class="label">Senha:</label>
+        <input type="password" id="senha" name="senha" class="input-form">
+
+        <button type="submit" class="botao-form botao-cadastrar">Salvar Alterações</button>
+    </form>
+    <br>
+    <a href="/usuarios/listar" class="botao-cadastro">Voltar para lista de usuarios</a>
+
+</div>

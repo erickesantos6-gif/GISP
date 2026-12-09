@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title class="titulo">G.I.S.P</title>
+        <!-- Referência ao arquivo CSS externo para o estilo -->
+        <link rel="stylesheet" href="/css/style.css">
+        <link rel="stylesheet" href="/css/cards.css">
+         <link rel="stylesheet" href="/css/layout_sand.css">
+    </head>
+    <body>
+        <div class="container-principal">
+            <header class="header-main">
+                <div class="header-content-cabecalho">
+                    <!-- <div<p align="center"><img src="/img/logogispp.png" alt="logogispp" class="rounded-lg"></p> -->
+                    <nav class="nav-menu">
+                        <div class="nav-logo">
+                            <p align="left"><span>G.I.S.P</span></p>
+                            <!-- <p align="center"><img src="/img/logogispp.png" alt="logogispp" class="rounded-lg"></p> -->
+                        </div>
+                        <ul class="nav-links" id="nav-links">
+                            <li><a href="/" class="nav-link">Home</a></li>
+                            <li><a href="/usuarios/listar" class="nav-link">Usuários</a></li>
+                            <li><a href="/categorias/listar" class="nav-link">Categorias</a></li>
+                            <li><a href="/produtos/listar" class="nav-link">Produtos</a></li>
+                            <li><a href="/movimentacoes/listar" class="nav-link">Movimentações</a></li>
+                            <li><a href="/movimentacoes/listar_estoque" class="nav-link">Estoque</a></li>
+                            <% if (typeof usuarioLogado !== 'undefined' && usuarioLogado) { %>
+                               <li><a href="/logout" class="nav-link">Sair</a></li> 
+                          <% } else { %>
+                                <li><a href="/usuarios/login" class="nav-link">Login</a></li>
+                          <% } %>
+                        </ul>
+                    </nav>
+                     <button class="botao-menu" onclick="alternarMenu()">
+                        &#9776;
+                     </button>
+                </div>
+            </header>
+
+            <main class="main">
+                <%- body %>
+            </main>
+        </div>
+        <footer>
+            <div class="ajuda"> 
+                Precisa de Ajuda? Entre em contato: @suportegisp@gmail.com |  +55(18) 99714-8156 | +55(18)9965-7120
+            </div>
+            &copy; 2026 SESI / SENAI
+        </footer>
+        <script>
+            function alternarMenu() {
+                const menu = document.getElementById("nav-links");
+                menu.classList.toggle("aberto");
+            }
+        </script>
+    </body>
+<html>

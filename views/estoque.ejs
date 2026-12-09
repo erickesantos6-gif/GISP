@@ -1,0 +1,35 @@
+<div class="main-content">
+<div class="header-content">
+    <form action="/movimentacoes/pesquisar_estoque" class="form-pesquisa" method="post">
+        <input type="text" name="pesquisar" placeholder="Pesquisar..." class="input-pesquisa">
+        <button class="botao-pesquisa">&#128270</button>
+    </form>
+    <h1>RELATÓRIO DE ESTOQUE</h1>
+    <div class="embranco">   </div>
+</div>
+<% if(mensagem) {%>
+    <p class="mensagem-alerta">
+        <%= mensagem %>
+    </p>
+    <% } %>
+    <div class="tabela-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Produto</th>
+                    <th>Estoque</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% produtos.forEach(produto => { %>
+                    <tr>
+                        <td><%= produto.id_produto %></td>
+                        <td><%= produto.nome %></td>
+                        <td><%= produto.estoque %></td>
+                    </tr>
+               <% })%>
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,62 @@
+   <div class="main-content" style="width: 90%; max-width: 900px; background-color: transparent;">
+        <div class="header-content">
+   
+   <!-- <div class="topo_cards"> -->
+        <!-- <div class="embranco"></div> -->
+        <!-- <div class="topo"> -->
+            <form action="/produtos/pesquisar" method="post" class="form-pesquisa">
+                <input type="text" name="pesquisa" placeholder="Pesquisar..." class="input-pesquisa" style="justify-content: left;">
+                <button class="botao-pesquisa">&#128270;</button>
+            </form>
+            <div class="titulo-subtitle">
+                <!-- <div class="titulo">  -->
+                    <h1 style="color: #840000;">PRODUTOS EM ESTOQUE</h1>
+                <!-- </div> -->
+                
+            <!-- </div> -->
+                <div class="subtitle">
+                    <p>Gerencie seus produtos</p>
+                </div>
+            </div>
+            <form action="/produtos/novo_produto" method="get" class="form-adicionar">
+                <button class="btn-adicionar" type="submit">+</button>
+            </form>
+        
+    </div>
+
+<main class="container-cards">
+    <section class="lista-produtos">
+       <% produtos.forEach(produto => { %>
+          <article class="card">
+            <img class="imagem-produto" src="<%= produto.imagem %>">
+            <div class="card-conteudo">
+                <div class="estoque">
+                    <span class="estoque-minimo">
+                        Mínimo: <%= produto.estoque_minimo %>
+                    </span>
+                    <span class="<%= produto.estoque <= produto.minimo ? 'estoque-baixo' : 'estoque-ok' %>">
+                        Atual: <%= produto.estoque %>
+                    </span>
+                </div>
+                <h4><%= produto.nome_produto %></h4>
+                <p class="descricao">
+                    <%= produto.descricao %>
+                </p>
+                <p class="card-categoria">
+                    <h5><b>Categoria: </b><%= produto.nome_categoria %></h5>
+                </p>
+                <h5><%= produto.estoque %> unidades</h5>
+                <div class="acoes">
+                    <a href="/produtos/alterar/<%=produto.id_produto %>" method="get" class="btn-editar">Editar</a>
+                    <form method="post" action="/produtos/excluir/<%=produto.id_produto %>" method="post" onsubmit="return confirm('Deseja remover este produto?')">
+                        <button type="submit" class="btn-remover">Remover</button>
+                    </form>         
+                </div>
+            </div>
+          </article>  
+        <% }) %>
+    </section>
+</main>
+
+
+</div>
