@@ -1,4 +1,6 @@
 const express = require('express');
+const PgStore = require('connect-pg-simple')(session);
+const bd = require('../conexao');
 
 const session = require('express-session');
 require('dotenv').config();
@@ -17,21 +19,24 @@ app.set('view engine', 'ejs');
 app.use(express.static('public')); // pasta dos arquivos estaticos
 app.use(express.json()); //utilizar dados em formato json
 app.use(express.urlencoded({ extended: true }));
-
-app.use(
-    session({
-        secret: process.env.SESSION_KEY,
-        resave: false,
-        saveUninitialized: false, //não criar sessao vazia
-        cookie: {maxAge: 900000 } //duracao em milisegundos
-    })
-);
-
-app.use((req,res, next) => {
-    res.locals.usuarioLogado = req.session.user || null;
-    next();
+app.set('trust proxy', 1);
+app.use(session({
+store: new PgStore({ pool: bd, tableName: 'session',
+pruneSessionInterval: false }),
+secret: process.env.SESSION_KEY,
+resave: false,
+saveUninitialized: false,
+cookie: {
+maxAge: 900000,
+httpOnly: true,
+sameSite: 'lax',
+secure: process.env.VERCEL === '1'
+}
+}));
+app.use((req, res, next) => {
+res.locals.usuarioLogado = req.session.user || null;
+next();
 });
-
 app.use('/usuarios', rota_usuario);
 app.use('/categorias', rota_categoria);
 app.use('/produtos', rota_produto);
@@ -57,6 +62,12 @@ app.get('/', (req,res) => {
     }
 });
 
+if (!process.env.VERCEL) {
 app.listen(port, () => {
-    console.log(`Servidor executando em http://localhost:${port}`);
+
+2
+
+console.log(`Servidor executando em: http://localhost:${port}` );
 });
+}
+module.exports = app;
